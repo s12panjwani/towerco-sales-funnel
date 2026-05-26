@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TowerAI – Telecom SR Automation Platform</title>
+  <meta name="description" content="AI-powered Service Request automation platform for telecom tower infrastructure companies in India. Automates SR processing, SP creation, SO/RFI ingestion and SLA tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-text">TowerAI</span>
+      <span class="brand-badge">BETA</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">OVERVIEW</div>
+      <a class="nav-item active" data-view="dashboard" href="#" id="nav-dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+        Dashboard
+        <span class="nav-badge danger">3</span>
+      </a>
+
+      <div class="nav-section-label">INTAKE</div>
+      <a class="nav-item" data-view="inbox" href="#" id="nav-inbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/></svg>
+        Email Inbox
+        <span class="nav-badge warning">7</span>
+      </a>
+      <a class="nav-item" data-view="sr-board" href="#" id="nav-sr-board">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        SR Board
+      </a>
+
+      <div class="nav-section-label">WORKFLOWS</div>
+      <a class="nav-item" data-view="sp-creation" href="#" id="nav-sp-creation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/><line x1="12" y1="18" x2="12" y2="12" stroke="currentColor" stroke-width="2"/><line x1="9" y1="15" x2="15" y2="15" stroke="currentColor" stroke-width="2"/></svg>
+        SP Creation
+      </a>
+      <a class="nav-item" data-view="so-rfi" href="#" id="nav-so-rfi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polyline points="16,3 21,3 21,8" stroke="currentColor" stroke-width="2"/><line x1="4" y1="20" x2="21" y2="3" stroke="currentColor" stroke-width="2"/><polyline points="21,16 21,21 16,21" stroke="currentColor" stroke-width="2"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+        SO & RFI Ingest
+        <span class="nav-badge info">2</span>
+      </a>
+
+      <div class="nav-section-label">MONITORING</div>
+      <a class="nav-item" data-view="sla-tracker" href="#" id="nav-sla-tracker">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/></svg>
+        SLA Tracker
+        <span class="nav-badge danger">2</span>
+      </a>
+      <a class="nav-item" data-view="analytics" href="#" id="nav-analytics">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="2"/><line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="2"/></svg>
+        Analytics
+      </a>
+
+      <div class="nav-section-label">COMMUNICATION</div>
+      <a class="nav-item" data-view="nudge-center" href="#" id="nav-nudge-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Nudge Center
+        <span class="nav-badge warning">4</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="ai-status">
+        <span class="ai-pulse"></span>
+        <span>AI Engine Active</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">SK</div>
+        <div class="user-info">
+          <div class="user-name">Suresh Kumar</div>
+          <div class="user-role">NOC Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2"/></svg>
+          <input type="text" placeholder="Search SR, Site ID, Operator..." id="global-search" />
+        </div>
+        <button class="btn-icon" title="Notifications" id="notif-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="current-time" id="current-time"></div>
+      </div>
+    </header>
+
+    <!-- VIEW CONTAINER -->
+    <div class="view-container">
+
+      <!-- ===== DASHBOARD VIEW ===== -->
+      <div class="view active" id="view-dashboard">
+        <div class="view-header">
+          <h1>Operations Dashboard</h1>
+          <p class="view-subtitle">AI-powered SR automation | Telecom Tower Infrastructure</p>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="247">0</div>
+              <div class="kpi-label">Total SRs (MTD)</div>
+              <div class="kpi-change up">↑ 12% vs last month</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="89">0</div>
+              <div class="kpi-label">AI Auto-Processed %</div>
+              <div class="kpi-change up">↑ 5% this week</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="94">0</div>
+              <div class="kpi-label">SLA Compliance %</div>
+              <div class="kpi-change up">↑ 3% vs target</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon orange">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="4" data-suffix=".2h">0</div>
+              <div class="kpi-label">Avg TAT (Hours)</div>
+              <div class="kpi-change down">↓ 1.3h improvement</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="3">0</div>
+              <div class="kpi-label">SLA Breaches (Active)</div>
+              <div class="kpi-change down">↓ Need immediate action</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="7">0</div>
+              <div class="kpi-label">Unprocessed Emails</div>
+              <div class="kpi-change neutral">Pending AI extraction</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="chart-header">
+              <h3>SR Volume by Operator</h3>
+              <div class="chart-legend">
+                <span class="legend-dot" style="background:#6366f1"></span>Jio
+                <span class="legend-dot" style="background:#f59e0b"></span>Airtel
+                <span class="legend-dot" style="background:#10b981"></span>Vi
+                <span class="legend-dot" style="background:#ef4444"></span>BSNL
+              </div>
+            </div>
+            <canvas id="operatorChart" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>SR Type Distribution</h3>
+            </div>
+            <canvas id="typeChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITY + BREACHES -->
+        <div class="bottom-row">
+          <div class="activity-card">
+            <div class="card-header">
+              <h3>Recent AI Activity</h3>
+              <span class="live-badge">● LIVE</span>
+            </div>
+            <div class="activity-feed" id="activity-feed"></div>
+          </div>
+          <div class="breach-card">
+            <div class="card-header">
+              <h3>SLA Breach Alerts</h3>
+              <span class="alert-count">3 Active</span>
+            </div>
+            <div class="breach-list" id="breach-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EMAIL INBOX VIEW ===== -->
+      <div class="view" id="view-inbox">
+        <div class="view-header">
+          <h1>Email Inbox – AI Parser</h1>
+          <p class="view-subtitle">AI extracts SR data from incoming operator emails</p>
+        </div>
+        <div class="inbox-layout">
+          <div class="email-list-panel">
+            <div class="panel-toolbar">
+              <div class="toolbar-left">
+                <span class="panel-title">Inbox (7 unread)</span>
+              </div>
+              <button class="btn-sm btn-primary" id="run-ai-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2.5"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" stroke="currentColor" stroke-width="2"/></svg>
+                Run AI on All
+              </button>
+            </div>
+            <div class="email-list" id="email-list"></div>
+          </div>
+          <div class="email-detail-panel" id="email-detail-panel">
+            <div class="no-selection">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
+              <p>Select an email to view AI extraction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SR BOARD VIEW ===== -->
+      <div class="view" id="view-sr-board">
+        <div class="view-header">
+          <h1>SR Management Board</h1>
+          <p class="view-subtitle">Kanban view of all service requests across lifecycle stages</p>
+        </div>
+        <div class="kanban-board" id="kanban-board"></div>
+      </div>
+
+      <!-- ===== SP CREATION VIEW ===== -->
+      <div class="view" id="view-sp-creation">
+        <div class="view-header">
+          <h1>SP Creation Workflow</h1>
+          <p class="view-subtitle">Auto-populated service plan forms from AI-extracted SR data</p>
+        </div>
+        <div class="sp-layout">
+          <div class="sp-list-panel">
+            <div class="panel-toolbar">
+              <span class="panel-title">Pending SP Creation (4)</span>
+            </div>
+            <div class="sp-list" id="sp-list"></div>
+          </div>
+          <div class="sp-form-panel" id="sp-form-panel">
+            <div class="no-selection">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.5"/><polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="1.5"/></svg>
+              <p>Select an SR to populate SP form</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SO & RFI VIEW ===== -->
+      <div class="view" id="view-so-rfi">
+        <div class="view-header">
+          <h1>SO & RFI Ingestion</h1>
+          <p class="view-subtitle">Service Order processing and Request for Information tracking</p>
+        </div>
+        <div class="tabs-row">
+          <button class="tab-btn active" data-tab="so">Service Orders (SO)</button>
+          <button class="tab-btn" data-tab="rfi">Requests for Info (RFI)</button>
+        </div>
+        <div class="tab-content active" id="tab-so">
+          <div class="so-grid" id="so-grid"></div>
+        </div>
+        <div class="tab-content" id="tab-rfi">
+          <div class="rfi-table-wrap">
+            <table class="data-table" id="rfi-table">
+              <thead>
+                <tr>
+                  <th>RFI #</th>
+                  <th>SR Reference</th>
+                  <th>Subject</th>
+                  <th>Sent To</th>
+                  <th>Sent Date</th>
+                  <th>Aging (Days)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rfi-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SLA TRACKER VIEW ===== -->
+      <div class="view" id="view-sla-tracker">
+        <div class="view-header">
+          <h1>SLA Milestone Tracker</h1>
+          <p class="view-subtitle">Real-time SLA monitoring with milestone-level visibility per SR</p>
+        </div>
+        <div class="sla-filters">
+          <select id="sla-filter-status">
+            <option value="all">All Status</option>
+            <option value="green">On Track</option>
+            <option value="amber">At Risk</option>
+            <option value="red">Breached</option>
+          </select>
+          <select id="sla-filter-operator">
+            <option value="all">All Operators</option>
+            <option value="Jio">Jio</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Vi">Vi</option>
+            <option value="BSNL">BSNL</option>
+          </select>
+        </div>
+        <div class="sla-list" id="sla-list"></div>
+      </div>
+
+      <!-- ===== ANALYTICS VIEW ===== -->
+      <div class="view" id="view-analytics">
+        <div class="view-header">
+          <h1>Analytics & Insights</h1>
+          <p class="view-subtitle">Performance metrics and trend analysis for SR automation</p>
+        </div>
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <div class="chart-header"><h3>SLA Compliance Trend (Weekly)</h3></div>
+            <canvas id="slaComplianceChart" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>AI Extraction Accuracy by Field</h3></div>
+            <canvas id="aiAccuracyChart" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>RFI Aging Distribution</h3></div>
+            <canvas id="rfiAgingChart" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>SR TAT Distribution (Hours)</h3></div>
+            <canvas id="tatChart" height="200"></canvas>
+          </div>
+        </div>
+        <div class="circle-performance">
+          <div class="card-header"><h3>Circle-wise Performance</h3></div>
+          <div class="circle-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Circle</th><th>Total SRs</th><th>Auto-Processed</th><th>SLA Compliance</th><th>Avg TAT</th><th>Breaches</th></tr>
+              </thead>
+              <tbody id="circle-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NUDGE CENTER VIEW ===== -->
+      <div class="view" id="view-nudge-center">
+        <div class="view-header">
+          <h1>Nudge Center</h1>
+          <p class="view-subtitle">Send WhatsApp & Teams nudges to field agents for missing SR information</p>
+        </div>
+
+        <!-- PENDING NUDGES BANNER -->
+        <div class="nudge-alert-banner" id="nudge-alert-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2"/></svg>
+          <span><strong>4 SRs</strong> have missing information requiring field agent follow-up. AI has pre-drafted nudge messages for each.</span>
+          <button class="btn-sm btn-primary" id="nudge-all-btn">Send All Nudges</button>
+        </div>
+
+        <!-- NUDGE QUEUE TABLE -->
+        <div class="nudge-queue-card">
+          <div class="card-header" style="padding:16px 20px;border-bottom:1px solid var(--border)">
+            <h3>Pending Nudges Queue</h3>
+            <div style="display:flex;gap:10px;align-items:center">
+              <select id="nudge-channel-filter" class="form-select" style="width:160px;padding:6px 10px;font-size:12px">
+                <option value="all">All Channels</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="teams">MS Teams</option>
+              </select>
+            </div>
+          </div>
+          <div class="nudge-queue" id="nudge-queue"></div>
+        </div>
+
+        <!-- NUDGE HISTORY -->
+        <div class="nudge-history-card">
+          <div class="card-header" style="padding:16px 20px;border-bottom:1px solid var(--border)">
+            <h3>Nudge History</h3>
+            <span class="live-badge">● LIVE</span>
+          </div>
+          <div id="nudge-history-list" class="nudge-history-list"></div>
+        </div>
+      </div>
+
+    </div><!-- end view-container -->
+  </main>
+
+  <!-- AI PROCESSING OVERLAY -->
+  <div class="ai-overlay" id="ai-overlay">
+    <div class="ai-overlay-content">
+      <div class="ai-spinner"></div>
+      <h3>AI Engine Processing</h3>
+      <p id="ai-overlay-msg">Extracting SR data from emails...</p>
+      <div class="ai-progress-bar"><div class="ai-progress-fill" id="ai-progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-header">
+      <span>Notifications</span>
+      <button id="notif-close">×</button>
+    </div>
+    <div class="notif-items" id="notif-items"></div>
+  </div>
+
+  <!-- ===== NUDGE MODAL ===== -->
+  <div class="nudge-modal-backdrop" id="nudge-modal-backdrop">
+    <div class="nudge-modal" id="nudge-modal">
+      <div class="nudge-modal-header">
+        <div class="nudge-modal-title">
+          <div class="nudge-modal-icon">💬</div>
+          <div>
+            <div style="font-size:17px;font-weight:700">Nudge Field Agent</div>
+            <div style="font-size:12px;color:var(--text-muted)" id="nudge-modal-sr-label">SR Reference</div>
+          </div>
+        </div>
+        <button class="nudge-modal-close" id="nudge-modal-close">×</button>
+      </div>
+
+      <div class="nudge-modal-body">
+        <!-- Agent Info -->
+        <div class="nudge-agent-info" id="nudge-agent-info"></div>
+
+        <!-- Channel Selector -->
+        <div class="nudge-channel-selector">
+          <div class="nudge-channel-label">Send via</div>
+          <div class="nudge-channel-options">
+            <button class="nudge-channel-btn active" data-channel="whatsapp" id="ch-whatsapp">
+              <span class="channel-icon whatsapp-icon">📱</span>
+              <span>WhatsApp</span>
+            </button>
+            <button class="nudge-channel-btn" data-channel="teams" id="ch-teams">
+              <span class="channel-icon teams-icon">💼</span>
+              <span>MS Teams</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Missing Fields Summary -->
+        <div class="nudge-missing-fields" id="nudge-missing-fields"></div>
+
+        <!-- Message Preview -->
+        <div class="nudge-msg-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div class="nudge-section-label">Message Preview (editable)</div>
+            <button class="btn-sm" style="background:var(--purple-bg);color:var(--purple);border:1px solid rgba(168,85,247,0.3);cursor:pointer;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:600" id="regenerate-msg-btn">✨ AI Regenerate</button>
+          </div>
+          <div class="nudge-channel-preview" id="nudge-channel-preview"></div>
+          <textarea class="nudge-msg-textarea" id="nudge-msg-textarea" rows="7"></textarea>
+        </div>
+
+        <!-- Schedule Option -->
+        <div class="nudge-schedule-row">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
+            <input type="checkbox" id="nudge-schedule-check" style="accent-color:var(--accent)" />
+            Schedule as reminder (auto re-nudge if no response in)
+          </label>
+          <select id="nudge-remind-interval" class="form-select" style="width:140px;padding:6px 10px;font-size:12px">
+            <option>2 hours</option>
+            <option>4 hours</option>
+            <option>8 hours</option>
+            <option>Next day 9 AM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nudge-modal-footer">
+        <button class="btn-lg primary" id="nudge-send-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/><polygon points="22,2 15,22 11,13 2,9 22,2" stroke="currentColor" stroke-width="2" fill="currentColor"/></svg>
+          Send Nudge
+        </button>
+        <button class="btn-lg" style="background:var(--bg-input);color:var(--text-secondary);border:1px solid var(--border);cursor:pointer" id="nudge-cancel-btn">Cancel</button>
+        <div class="nudge-send-status" id="nudge-send-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
